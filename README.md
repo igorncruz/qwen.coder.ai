@@ -49,12 +49,11 @@ git commit -m "docs: adiciona manual de comandos da sessão de configuração"
 git push
 ```
 
-### 6. Pendências detectadas nesta verificação
-Ao commitar este manual, constatou-se que:
-- O remote `origin` **não** está configurado (`git remote -v` vazio);
-- A sessão do `gh` **não** está mais ativa (`gh auth status` → não logado).
+### 6. Estado da autenticação (verificação em 06/12/2026)
+- ✅ Login confirmado no **terminal local do usuário** (conta `igorncruz`, token com escopos `gist`, `read:org`, `repo`, `workflow`, via keyring).
+- ⚠️ O sandbox onde os agentes executam comandos é um ambiente separado e **não compartilha** o keyring/credenciais do terminal local. No sandbox: `gh auth status` → não logado; `git remote -v` → vazio.
 
-Para concluir a submissão ao GitHub, repetir os passos 3 e 4:
+Para concluir a submissão ao GitHub a partir do sandbox, repetir os passos 3 e 4 (usando um token acessível ao sandbox, ex.: variável `GH_TOKEN`):
 ```bash
 echo "SEU_TOKEN" | gh auth login --with-token
 gh repo create qwen.coder.ai --source=. --remote=origin --push \

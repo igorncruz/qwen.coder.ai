@@ -49,5 +49,17 @@ git commit -m "docs: adiciona manual de comandos da sessão de configuração"
 git push
 ```
 
+### 6. Pendências detectadas nesta verificação
+Ao commitar este manual, constatou-se que:
+- O remote `origin` **não** está configurado (`git remote -v` vazio);
+- A sessão do `gh` **não** está mais ativa (`gh auth status` → não logado).
+
+Para concluir a submissão ao GitHub, repetir os passos 3 e 4:
+```bash
+echo "SEU_TOKEN" | gh auth login --with-token
+gh repo create qwen.coder.ai --source=. --remote=origin --push \
+  || (git remote add origin https://github.com/<usuario>/qwen.coder.ai.git && git push -u origin HEAD)
+```
+
 ## Política de Documentação
 Toda nova sessão de comandos neste repositório deve ser registrada neste README (seção "Manual de Comandos"), mantendo um histórico reproduzível de todas as operações realizadas pelo agente.

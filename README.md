@@ -178,6 +178,22 @@ git push
 - 💻 No clone local (pendrive): `git fetch origin && git checkout qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853`
 - ⚠️ Pendência de segurança: revogar todos os tokens colados nesta conversa em https://github.com/settings/tokens
 
+## 10. Portfólio (atualização desta rodada)
+
+> Nota: o commit `579213d` citado na sessão anterior não persistiu no histórico do sandbox (verificado via `git log --all`). O portfólio foi recriado e versionado corretamente agora.
+
+```bash
+# Criar portfolio.html (página estática, HTML/CSS puro, dark mode) — via agente
+git add portfolio.html
+git -c user.name="igorncruz" commit -m "feat: adiciona portfolio.html"   # -> 4164a61
+git push origin HEAD    # OK: 7f5ae06..4164a61 enviado para a branch remota
+```
+
+**Resultado:** ✅ `portfolio.html` presente no repositório remoto:
+https://github.com/igorncruz/qwen.coder.ai/blob/qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853/portfolio.html
+
+💡 Para publicar como site: ative o GitHub Pages (Settings → Pages → branch desta repo, pasta raiz) e acesse via `https://igorncruz.github.io/qwen.coder.ai/portfolio.html`.
+
 ## 9. Guia para iniciantes em IA (próximos passos úteis)
 
 Ambiente pronto — o que fazer agora:

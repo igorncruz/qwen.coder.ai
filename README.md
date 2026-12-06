@@ -81,5 +81,26 @@ git checkout qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853
 ```
 - Observação: os commits desta sessão vivem no sandbox do agente (`/workspace`), não no pendrive. Para sincronizar: fazer push pelo sandbox (com token) e depois `git pull` no clone local — ou gerar um patch no sandbox (`git format-patch main`) e aplicar localmente (`git am`).
 
+### Problema: `error: src refspec ... does not match any` ao fazer push
+
+```bash
+git push -u origin qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853
+# error: src refspec qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853 does not match any
+```
+
+Diagnóstico e correção:
+- Esse erro significa que **essa branch não existe no repositório local de onde o comando foi executado**. Ou seja: o clone local (no pendrive) não contém os commits desta sessão — eles só existem no sandbox do agente (`/workspace`).
+- Confirmar quais branches/refs existem localmente: `git branch -a` e `git log --oneline`. Se a branch não aparecer, ela realmente não está lá.
+- O push da branch por nome só funciona depois que os commits forem transferidos para o clone local. Opções:
+  1. **Via patch (recomendado sem token):** gerar `git format-patch main --stdout > qwen-session.patch` no sandbox, copiar o arquivo para o pendrive e aplicar no clone local:
+     ```bash
+     cd qwen.coder.ai           # dentro do clone local (verifique com pwd)
+     git checkout -b qwen-code-testes main
+     git am < /caminho/qwen-session.patch
+     git push -u origin qwen-code-testes
+     ```
+  2. **Via push direto do sandbox:** fornecer um token PAT para o agente autenticar (`echo TOKEN | gh auth login --with-token`) e então `git push -u origin HEAD`; depois, no clone local, `git fetch && git pull`.
+- Observação: se preferir apenas começar do zero no GitHub, faça push da branch padrão local (`git push -u origin main` ou `master`, conforme `git branch`) e recrie as mudanças aqui em outra sessão.
+
 ## Política de Documentação
 Toda nova sessão de comandos neste repositório deve ser registrada neste README (seção "Manual de Comandos"), mantendo um histórico reproduzível de todas as operações realizadas pelo agente.

@@ -102,5 +102,28 @@ Diagnóstico e correção:
   2. **Via push direto do sandbox:** fornecer um token PAT para o agente autenticar (`echo TOKEN | gh auth login --with-token`) e então `git push -u origin HEAD`; depois, no clone local, `git fetch && git pull`.
 - Observação: se preferir apenas começar do zero no GitHub, faça push da branch padrão local (`git push -u origin main` ou `master`, conforme `git branch`) e recrie as mudanças aqui em outra sessão.
 
+### Problema: `403 Permission denied` mesmo com token (resolvido)
+
+```bash
+echo "TOKEN" | gh auth login --with-token   # erro: missing required scope 'read:org'
+git push -u origin HEAD                      # erro: 403 / remote origin already exists
+```
+
+Diagnóstico e correção:
+- **Token fine-grained** não tinha permissão no repo → criar token **classic** (`ghp_...`) com escopo `repo`.
+- `gh auth login --with-token` falhou com `missing required scope 'read:org'`; contornado configurando credencial direto no git:
+```bash
+git config --global credential.helper store
+echo "https://x-access-token:SEU_TOKEN@github.com" > ~/.git-credentials && chmod 600 ~/.git-credentials
+```
+- `remote origin already exists`: o remote existia mas apontava para lugar inexistente; corrigido com `git ls-remote` (confirmou acesso), `git fetch origin` e então:
+```bash
+git push -u origin qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853   # sucesso: [new branch] enviada
+```
+- ✅ Branch disponível em: https://github.com/igorncruz/qwen.coder.ai/tree/qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853
+- PR (opcional): https://github.com/igorncruz/qwen.coder.ai/pull/new/qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853
+- No clone local (pendrive), sincronizar com: `git fetch origin && git checkout qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853`
+- ⚠️ Segurança: tokens colados em chat devem ser **revogados** após o uso (github.com/settings/tokens).
+
 ## Política de Documentação
 Toda nova sessão de comandos neste repositório deve ser registrada neste README (seção "Manual de Comandos"), mantendo um histórico reproduzível de todas as operações realizadas pelo agente.

@@ -60,5 +60,26 @@ gh repo create qwen.coder.ai --source=. --remote=origin --push \
   || (git remote add origin https://github.com/<usuario>/qwen.coder.ai.git && git push -u origin HEAD)
 ```
 
+### 7. Solução de problema: "not a git repository" no terminal local (montagem USB)
+Comando executado fora do diretório do repositório (filesystem raiz em `/run/media/cruce`, pendrive/mídia removível):
+
+```bash
+git remote add origin https://github.com/igorncruz/qwen.coder.ai.git   # se ainda não existir
+git push -u origin qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853
+# fatal: not a git repository (or any parent up to mount point /run/media/cruce)
+```
+
+Diagnóstico e correção:
+- O erro significa que o comando foi rodado num diretório que **não é um repositório Git** (nem nenhum dos diretórios-pai até o ponto de montagem contém `.git`).
+- Verificar onde você está: `pwd` e `git rev-parse --show-toplevel` (este último mostra a raiz do repo, se houver).
+- Entrar na cópia local do repositório antes dos comandos: `cd caminho/para/qwen.coder.ai`
+- Se não houver clone no pendrive, criar um:
+```bash
+git clone https://github.com/igorncruz/qwen.coder.ai.git && cd qwen.coder.ai
+git fetch origin
+git checkout qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853
+```
+- Observação: os commits desta sessão vivem no sandbox do agente (`/workspace`), não no pendrive. Para sincronizar: fazer push pelo sandbox (com token) e depois `git pull` no clone local — ou gerar um patch no sandbox (`git format-patch main`) e aplicar localmente (`git am`).
+
 ## Política de Documentação
 Toda nova sessão de comandos neste repositório deve ser registrada neste README (seção "Manual de Comandos"), mantendo um histórico reproduzível de todas as operações realizadas pelo agente.

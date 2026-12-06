@@ -125,5 +125,58 @@ git push -u origin qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853   # sucesso: [
 - No clone local (pendrive), sincronizar com: `git fetch origin && git checkout qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853`
 - ⚠️ Segurança: tokens colados em chat devem ser **revogados** após o uso (github.com/settings/tokens).
 
+### 8. Resumo — Fluxo completo realizado (referência rápida)
+
+Ordem cronológica dos comandos efetivamente executados nesta conversa:
+
+```bash
+# Sandbox (agente): inspeção inicial
+pwd && ls -la && git status && git branch -a
+
+# Sandbox: instalação do GitHub CLI (passo 2)
+# ...comando apt completo na seção 2...
+gh --version        # gh version 2.106.1
+
+# Sandbox: verificação de autenticação/remote
+gh auth status      # não logado inicialmente
+git remote -v       # vazio inicialmente
+
+# Terminal local (usuário): autenticação via keyring
+gh auth login       # conta igorncruz, escopos: gist, read:org, repo, workflow
+gh auth status      # ✓ Logged in to github.com account igorncruz
+
+# Terminal local: tentativa de push fora do diretório do repo → falha
+git remote add origin https://github.com/igorncruz/qwen.coder.ai.git
+git push -u origin qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853
+# fatal: not a git repository  → ver seção 7
+
+# Terminal local: push com branch inexistente no clone → falha
+# error: src refspec ... does not match any  → ver seção "Problema: src refspec"
+
+# Sandbox: tentativa com token fine-grained → 403 → ver seção "Problema: 403"
+echo "TOKEN_FINE_GRAINED" | gh auth login --with-token
+git push -u origin HEAD   # 403 Permission denied
+
+# Sandbox: resolução definitiva (token classic com escopo repo)
+git config --global credential.helper store
+echo "https://x-access-token:SEU_TOKEN_CLASSIC@github.com" > ~/.git-credentials
+chmod 600 ~/.git-credentials
+git ls-remote https://github.com/igorncruz/qwen.coder.ai.git   # confirma acesso
+git fetch origin
+git push -u origin qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853   # ✓ sucesso
+
+# Sandbox: documentação (este README)
+git add README.md
+git commit -m "docs: ..."
+git push
+```
+
+**Estado final (06/12/2026):**
+- ✅ Branch `qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853` publicada em: https://github.com/igorncruz/qwen.coder.ai/tree/qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853
+- ✅ Working tree limpo, sincronizado com `origin` (`git status` → up to date)
+- 🔗 Pull Request (opcional): https://github.com/igorncruz/qwen.coder.ai/pull/new/qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853
+- 💻 No clone local (pendrive): `git fetch origin && git checkout qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853`
+- ⚠️ Pendência de segurança: revogar todos os tokens colados nesta conversa em https://github.com/settings/tokens
+
 ## Política de Documentação
 Toda nova sessão de comandos neste repositório deve ser registrada neste README (seção "Manual de Comandos"), mantendo um histórico reproduzível de todas as operações realizadas pelo agente.

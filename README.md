@@ -178,5 +178,26 @@ git push
 - 💻 No clone local (pendrive): `git fetch origin && git checkout qwen-code-dcafaf25-e66a-40ef-bb2f-424247eea853`
 - ⚠️ Pendência de segurança: revogar todos os tokens colados nesta conversa em https://github.com/settings/tokens
 
+## 9. Guia para iniciantes em IA (próximos passos úteis)
+
+Ambiente pronto — o que fazer agora:
+
+1. **Comece com tarefas pequenas e verificáveis** — peça ao agente para
+   explicar o código antes de mudar; revise cada diff (`git diff`) antes do commit.
+2. **Sempre trabalhe em branches de teste** — `git checkout -b teste-tema`;
+   abra Pull Request para revisar; nunca commite direto na `main`.
+3. **Documente como este README** — peça ao agente para manter um manual de
+   comandos atualizado a cada sessão (política definida abaixo).
+4. **Automatize com GitHub Actions** — primeiro workflow: testar/lintar a cada push.
+5. **Projetos-sugestão progressivos:**
+   - CLI simples (calculadora, conversor de unidades) com testes unitários
+   - Web app Flask/FastAPI com deploy gratuito (Render/Railway)
+   - Scraper/agendador (cron + API) documentando os prompts usados
+6. **Bons hábitos de prompt:** contexto claro, um objetivo por vez, pedir
+   múltiplas abordagens, exigir testes e verificar tudo com `git log`/CI.
+7. **Segurança (lição desta sessão):** nunca cole tokens em prints/chats;
+   prefira `gh auth login` interativo; revogue credenciais expostas em
+   https://github.com/settings/tokens; use escopos mínimos.
+
 ## Política de Documentação
 Toda nova sessão de comandos neste repositório deve ser registrada neste README (seção "Manual de Comandos"), mantendo um histórico reproduzível de todas as operações realizadas pelo agente.
